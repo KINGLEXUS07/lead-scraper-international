@@ -1,0 +1,51 @@
+country: "FR"
+
+browser:
+  headless: false
+  user_data_dir: "data/chrome-profile"
+  block_resources:
+    - image
+    - media
+    - font
+
+google_maps:
+  min_rating: 3.8
+  min_reviews: 10
+  max_results_per_query: 20
+  zones:
+    - "Paris"
+    - "Lyon"
+    - "Marseille"
+    - "Lille"
+    - "Nice"
+    - "Bruxelles"
+    - "Liege"
+    - "Geneve"
+    - "Lausanne"
+    - "Luxembourg"
+    - "Montreal"
+    - "Quebec"
+  sectors:
+    - "restaurant"
+    - "bar"
+    - "spa"
+    - "salon de beaute"
+    - "salon de coiffure"
+    - "barbier"
+    - "hotel"
+    - "salle de sport"
+    - "clinique esthetique"
+    - "boutique"
+    - "agence locale"
+
+limits:
+  daily_budget_mb: 150
+
+human_behavior:
+  action_delay_sec: [2, 6]
+  profile_delay_sec: [8, 18]
+  scroll_steps: [2, 5]
+  scroll_px: [250, 900]
+  daily_action_limit: 180
+  work_start_hour: 8
+  work_end_hour: 21

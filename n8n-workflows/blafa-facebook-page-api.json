@@ -1,0 +1,56 @@
+{
+  "name": "BLAFA - Facebook Page API",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "blafa-facebook-page",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "facebook-page-webhook",
+      "name": "Facebook Page Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        300
+      ],
+      "webhookId": "blafa-facebook-page"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body || $json;\nconst action = body.action || 'page_info';\nconst pageId = $vars.META_FACEBOOK_PAGE_ID;\nconst token = $vars.META_FACEBOOK_PAGE_ACCESS_TOKEN;\n\nif (!pageId || !token) {\n  return [{ json: { ok: false, error: 'meta_variables_missing' } }];\n}\n\ntry {\n  if (action === 'page_info') {\n    const data = await this.helpers.httpRequest({\n      method: 'GET',\n      url: `https://graph.facebook.com/v25.0/${pageId}`,\n      qs: {\n        fields: 'id,name,category,followers_count,fan_count',\n        access_token: token,\n      },\n      json: true,\n    });\n    return [{ json: data }];\n  }\n\n  if (action === 'publish') {\n    if (body.publish !== true && body.confirm !== true) {\n      return [{ json: { ok: false, status: 'needs_publish_true' } }];\n    }\n\n    const message = String(body.message || '').trim();\n    if (message.length < 5) {\n      return [{ json: { ok: false, error: 'message_required' } }];\n    }\n\n    const data = await this.helpers.httpRequest({\n      method: 'POST',\n      url: `https://graph.facebook.com/v25.0/${pageId}/feed`,\n      form: {\n        message,\n        access_token: token,\n      },\n      json: true,\n    });\n    return [{ json: data }];\n  }\n\n  return [{ json: { ok: false, error: 'unknown_action', action } }];\n} catch (error) {\n  return [{\n    json: {\n      ok: false,\n      action,\n      statusCode: error.statusCode || error.response?.status,\n      meta_error: error.response?.body || error.response?.data || error.message,\n    }\n  }];\n}"
+      },
+      "id": "facebook-page-api-code",
+      "name": "Facebook Page API",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Facebook Page Webhook": {
+      "main": [
+        [
+          {
+            "node": "Facebook Page API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "blafa-facebook-page-api-v1",
+  "id": "blafa-facebook-page-api",
+  "tags": []
+}

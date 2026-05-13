@@ -1,0 +1,85 @@
+{
+  "name": "BLAFA - Canva Request Queue",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "blafa-canva-request",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-canva-request",
+      "name": "Canva Request Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "blafa-canva-request"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body || $json;\nconst brief = String(body.brief || body.prompt || body.message || '').trim();\n\nif (brief.length < 10) {\n  return [{ json: { ok: false, error: 'brief_required' } }];\n}\n\nreturn [{\n  json: {\n    canva_request: {\n      title: body.title || 'Visuel Blafa',\n      brief,\n      format: body.format || body.design_type || 'instagram_post',\n      style: body.style || 'professionnel, clair, moderne, adapte aux PME ivoiriennes',\n      cta: body.cta || 'Ecrivez-nous sur WhatsApp',\n      source: 'n8n-ceo'\n    }\n  }\n}];"
+      },
+      "id": "build-canva-request",
+      "name": "Build Canva Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://blafa-canva-bridge:8787/requests",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.canva_request) }}",
+        "options": {}
+      },
+      "id": "create-canva-queue-item",
+      "name": "Create Canva Queue Item",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Canva Request Webhook": {
+      "main": [
+        [
+          {
+            "node": "Build Canva Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Canva Request": {
+      "main": [
+        [
+          {
+            "node": "Create Canva Queue Item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "blafa-canva-request-queue-v1",
+  "id": "blafa-canva-request-queue",
+  "tags": []
+}

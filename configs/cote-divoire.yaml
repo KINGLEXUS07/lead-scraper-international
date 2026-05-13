@@ -1,0 +1,51 @@
+country: "CI"
+
+browser:
+  headless: false
+  user_data_dir: "data/chrome-profile"
+  block_resources:
+    - image
+    - media
+    - font
+
+google_maps:
+  min_rating: 4.0
+  min_reviews: 20
+  max_results_per_query: 20
+  zones:
+    - "Cocody"
+    - "Riviera Abidjan"
+    - "Angre"
+    - "Deux Plateaux"
+    - "Marcory"
+    - "Zone 4 Abidjan"
+    - "Plateau Abidjan"
+    - "Treichville"
+    - "Koumassi"
+    - "Yopougon"
+    - "Bingerville"
+  sectors:
+    - "restaurant"
+    - "salon de coiffure"
+    - "institut de beaute"
+    - "spa"
+    - "barber"
+    - "patisserie"
+    - "boutique"
+    - "garage"
+    - "clinique"
+    - "salle de sport"
+    - "hotel"
+    - "agence immobiliere"
+
+limits:
+  daily_budget_mb: 150
+
+human_behavior:
+  action_delay_sec: [2, 6]
+  profile_delay_sec: [8, 18]
+  scroll_steps: [2, 5]
+  scroll_px: [250, 900]
+  daily_action_limit: 180
+  work_start_hour: 8
+  work_end_hour: 21
